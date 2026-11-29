@@ -1,0 +1,33 @@
+---
+- name: Install Docker
+  hosts: aws_ec2
+  become: yes
+  tasks:
+    - name: install Docker
+      yum:
+        name: docker
+        update_cache: yes
+        state: present
+    - name: start docker daemon
+      systemd:
+        name: docker
+        state: started
+        enabled: yes
+
+- name: Install Docker-compose
+  hosts: aws_ec2
+  tasks:
+    - name: create docker-compose dir
+      file:
+        path: ~/.docker/cli-plugins
+        state: directory
+    - name: get Arch-type
+      shell: uname -m
+      register: remote_arch
+    - name: Install docker-compose
+      get_url:
+        url: "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-{{remote_arch.stdout}}"
+        dest: ~/.docker/cli-plugins/docker-compose
+        mode: +x
+        
+    
