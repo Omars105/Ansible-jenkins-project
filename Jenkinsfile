@@ -28,7 +28,7 @@ pipeline {
                         remote.user = user
                         remote.identityFile = keyfile
 
-                        sshCommand remote: remote, command: "chmod 400 /home/omar/ssh-key.pem "
+                        sshCommand remote: remote, command: "source ~/ansible-env/bin/activate && chmod 400 /home/omar/ssh-key.pem && cd /home/omar/ansible && ansible-playbook docker-deploy.yaml"
                     }
                 }
             }
