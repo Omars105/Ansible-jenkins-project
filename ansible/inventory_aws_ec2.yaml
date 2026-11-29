@@ -2,9 +2,6 @@
 plugin: aws_ec2
 regions:
   - eu-north-1
-filters:
-  tag:Name: dev*
-
 
 keyed_groups:
   - key: tags 

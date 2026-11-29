@@ -6,7 +6,7 @@ pipeline {
             script{
                 echo "copying all neccessary files to ansible control node"
                 sshagent(['ansible-server-key']) {
-                  sh "scp -o StrictHostKeyChecking=no ansible/* root@172.17.0.1:/home/omar"
+                  sh "scp -r -o StrictHostKeyChecking=no ansible root@172.17.0.1:/home/omar"
 
                   withCredentials([sshUserPrivateKey(credentialsId: 'ec2-private-key', keyFileVariable: 'keyfile', usernameVariable: 'user')]) {
 
