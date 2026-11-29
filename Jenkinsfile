@@ -1,7 +1,7 @@
 pipeline {
     agent any
     stages{
-        stage("copy files to ansible server")
+        stage("copy files to ansible server") {
           steps{
             script{
                 echo "copying all neccessary files to ansible control node"
@@ -10,10 +10,11 @@ pipeline {
 
                   withCredentials([sshUserPrivateKey(credentialsId: 'ec2-private-key', keyFileVariable: 'keyfile', usernameVariable: 'user')]) {
 
-                    sh"scp ${keyfile} root@172.17.0.1:/home/omar/ssh-key.pem"
+                    sh "scp ${keyfile} root@172.17.0.1:/home/omar/ssh-key.pem"
                   }
                 }
             }
           }
+        }
     }
 }
